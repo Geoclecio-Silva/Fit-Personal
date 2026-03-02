@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <!-- SEO primário -->
+  <title>Personal Trainer | Transformação Física & Performance</title>
+  <meta name="description" content="Alcance seus objetivos com acompanhamento profissional personalizado. Treinos sob medida e resultados duradouros.">
+  <meta name="keywords" content="personal trainer, treino personalizado, emagrecimento, hipertrofia">
+  <meta name="author" content="FitPersonal">
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:title" content="Personal Trainer | Transformação Física & Performance">
+  <meta property="og:description" content="Metodologia exclusiva que une treino inteligente e acompanhamento contínuo. Chame no WhatsApp e agende sua aula experimental gratuita.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%2300595e'>💪</text></svg>">
+  <!-- Fontes modernas: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- CSS reset e estilos principais (mantidos exatamente iguais) -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-teal: #00595e;
+      --teal-light: #e0f2f1;
+      --coral: #ff6b4a;
+      --coral-dark: #e85c3e;
+      --slate: #2d3e50;
+      --gray-soft: #f4f7fb;
+      --white: #ffffff;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --shadow-card: 0 25px 40px -12px rgba(0, 89, 94, 0.18);
+      --transition-default: 0.2s ease;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--white);
+      color: var(--slate);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* SEO-friendly skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--deep-teal);
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 0 0 4px 0;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: 2px solid var(--coral);
+    }
+
+    /* container fluido */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* tipografia */
+    h1, h2, h3 {
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subhead {
+      font-size: 1.125rem;
+      color: #4a5f73;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+    }
+
+    /* botões */
+    .btn {
+      display: inline-block;
+      background-color: var(--coral);
+      color: white;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      box-shadow: 0 8px 20px -8px rgba(255, 107, 74, 0.5);
+    }
+
+    .btn:hover, .btn:focus {
+      background-color: var(--coral-dark);
+      box-shadow: 0 12px 28px -8px #ff6b4a;
+      outline: 2px solid var(--deep-teal);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--deep-teal);
+      box-shadow: inset 0 0 0 2px var(--deep-teal);
+    }
+    .btn-secondary:hover {
+      background-color: var(--deep-teal);
+      color: white;
+    }
+
+    /* header transparente com rolagem */
+    .header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 50;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0,89,94,0.1);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--deep-teal);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .logo span {
+      color: var(--coral);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--slate);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--deep-teal);
+    }
+    .nav-links .btn {
+      padding: 0.6rem 1.8rem;
+      font-size: 0.95rem;
+    }
+
+    /* menu mobile hamburger (escondido em desktop) */
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--deep-teal);
+    }
+
+    /* hero */
+    .hero {
+      padding: 40px 0 80px 0;
+      background: linear-gradient(145deg, #ffffff 0%, #f2f9fc 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      background-color: var(--teal-light);
+      color: var(--deep-teal);
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .hero h1 {
+      color: var(--deep-teal);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 2rem;
+      color: #2b4b5c;
+      max-width: 550px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--coral);
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-image {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transform: rotate(1deg);
+      transition: transform 0.3s;
+      background-color: var(--teal-light);
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: scale 0.4s;
+    }
+    .hero-image:hover img {
+      scale: 1.02;
+    }
+
+    /* serviços / diferenciais */
+    .services {
+      padding: 80px 0;
+      background-color: var(--white);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background-color: var(--gray-soft);
+      padding: 2rem 1.8rem;
+      border-radius: 32px;
+      transition: transform 0.2s, box-shadow 0.3s;
+      border: 1px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--deep-teal);
+    }
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .service-card h3 {
+      font-size: 1.6rem;
+      color: var(--deep-teal);
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      color: #3b4f62;
+    }
+
+    /* sobre / metodologia */
+    .about {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--teal-light) 0%, #e6f3f2 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      color: var(--deep-teal);
+    }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 2rem 0;
+    }
+    .tag {
+      background-color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: var(--deep-teal);
+      box-shadow: 0 4px 8px rgba(0,89,94,0.08);
+    }
+
+    .about-image {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* depoimentos em carrossel simples */
+    .testimonials {
+      padding: 80px 0;
+      background-color: var(--white);
+      text-align: center;
+    }
+    .testimonials h2 {
+      color: var(--deep-teal);
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    .testimonial-card {
+      background-color: var(--gray-soft);
+      padding: 2rem 1.8rem;
+      border-radius: 32px;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .testimonial-card:hover {
+      background-color: var(--white);
+      box-shadow: var(--shadow-card);
+    }
+    .testimonial-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: #1f3a45;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--deep-teal);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .author-info h4 {
+      font-size: 1rem;
+      color: var(--deep-teal);
+    }
+
+    /* seção de contato WhatsApp (substitui o formulário) */
+    .contact-whatsapp {
+      padding: 80px 0;
+      background-color: var(--slate);
+      color: white;
+      text-align: center;
+    }
+    .contact-whatsapp h2 {
+      color: white;
+    }
+    .contact-whatsapp .section-subhead {
+      color: #cbdbe9;
+    }
+    .whatsapp-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 3rem 2.5rem;
+      border-radius: 48px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .whatsapp-icon-large {
+      font-size: 5rem;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .whatsapp-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+    .benefit-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .benefit-item span:first-child {
+      font-size: 2rem;
+    }
+    .btn-whatsapp {
+      background-color: #25D366;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      font-size: 1.3rem;
+      padding: 1.2rem 3rem;
+      box-shadow: 0 8px 20px -8px rgba(37, 211, 102, 0.5);
+    }
+    .btn-whatsapp:hover {
+      background-color: #20bd5a;
+      box-shadow: 0 12px 28px -8px #25D366;
+    }
+    .btn-whatsapp svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    /* footer simplificado */
+    .footer {
+      background-color: #0f2a33;
+      color: #adc4d6;
+      padding: 40px 0;
+      text-align: center;
+    }
+    .footer a {
+      color: var(--teal-light);
+      text-decoration: none;
+    }
+
+    /* responsividade refinada (mantida igual) */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-image {
+        order: -1;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .header .nav-links {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: block;
+      }
+      .header-content {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .whatsapp-benefits {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+
+    /* acessibilidade e micro interações */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+      font-style: italic;
+      background-size: cover;
+    }
+    /* whatsapp flutuante otimizado para conversão */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      z-index: 99;
+      transition: transform 0.2s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+    .whatsapp-float svg {
+      width: 35px;
+      height: 35px;
+      fill: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Acessibilidade: link de pular para conteúdo -->
+  <a href="#main-content" class="skip-link">Pular para conteúdo principal</a>
+
+  <!-- Header fixo com navegação semântica (agora tudo leva ao WhatsApp) -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#main-content" class="logo" aria-label="FitPersonal home">FIT<span>PERSONAL</span></a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#metodologia">Metodologia</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#contato-whatsapp" class="btn btn-secondary">Falar no WhatsApp</a>
+      </nav>
+      <button class="mobile-menu-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- MAIN com pontos de referência -->
+  <main id="main-content">
+    <!-- Hero section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">🏋️‍♂️ Desde 2012 transformando vidas</span>
+          <h1 id="hero-heading">Personal Trainer <br> <span style="color:var(--coral);">Abraão M.</span></h1>
+          <p>Mais que treino: metodologia exclusiva baseada em ciência, periodização inteligente e acompanhamento real para você atingir sua melhor versão.</p>
+          <a href="https://wa.me/5511999999999?text=Olá!%20Vi%20sua%20landing%20page%20e%20quero%20saber%20mais%20sobre%20a%20aula%20experimental%20gratuita." class="btn" aria-label="Falar no WhatsApp" target="_blank">Fale comigo no WhatsApp →</a>
+          <div class="hero-stats">
+            <div class="stat-item"><span class="stat-number">+850</span> <span class="stat-label">alunos ativos</span></div>
+            <div class="stat-item"><span class="stat-number">12</span> <span class="stat-label">anos de experiência</span></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" alt="Personal trainer auxiliando aluno durante exercício funcional ao ar livre" width="600" height="500" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços / diferenciais -->
+    <section class="services" id="metodologia" aria-labelledby="services-heading">
+      <div class="container">
+        <h2 id="services-heading" class="text-center" style="text-align:center;">Metodologia que entrega resultados</h2>
+        <p class="section-subhead text-center" style="text-align:center;">Seja para emagrecimento, hipertrofia ou performance, seu corpo responde a estratégia.</p>
+        <div class="cards-grid">
+          <div class="service-card">
+            <div class="card-icon">📊</div>
+            <h3>Periodização</h3>
+            <p>Plano anual ajustado mensalmente. Evolução progressiva com segurança e estímulos variados.</p>
+          </div>
+          <div class="service-card">
+            <div class="card-icon">🥗</div>
+            <h3>Nutrição integrada</h3>
+            <p>Parceria com nutricionista para sincronizar treino e alimentação, potencializando resultados.</p>
+          </div>
+          <div class="service-card">
+            <div class="card-icon">📱</div>
+            <h3>App exclusivo</h3>
+            <p>Treinos, vídeos e chat direto. Acompanhamento diário e correções em tempo real.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre / metodologia estendida -->
+    <section class="about" id="resultados" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-content">
+          <h2 id="about-heading">Mais de uma década esculpindo campeões da vida real</h2>
+          <p style="margin-bottom:1.5rem;">Carlos Mendes é especialista em treinamento funcional e biomecânica. Já ajudou mais de 800 alunos a conquistarem saúde, estética e alta performance — sem lesões, sem modismo.</p>
+          <div class="about-tags">
+            <span class="tag">CREF 12345-G/SP</span>
+            <span class="tag">Pós-graduado em Fisiologia</span>
+            <span class="tag">Coach de atletas amadores</span>
+          </div>
+          <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20saber%20mais%20sobre%20suas%20metodologias%20de%20treino." class="btn" style="margin-top:1rem;" target="_blank">Começar hoje</a>
+        </div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2069&auto=format&fit=crop" alt="Personal trainer Carlos Mendes explicando movimento com halteres" width="600" height="450" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos reais -->
+    <section class="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <h2 id="testimonials-heading">O que dizem quem já treina</h2>
+        <p class="section-subhead">Resultados consistentes e alunos que se tornam referência</p>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-text">“Perdi 12kg em 5 meses e mantive. Mais que um personal, um parceiro que me fez entender meu corpo.”</div>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">AC</div>
+              <div class="author-info"><h4>Ana C.</h4><span>aluna há 2 anos</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">“O acompanhamento via app salvou minha rotina de viagens. Treinos rápidos e eficientes.”</div>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">MR</div>
+              <div class="author-info"><h4>Marcos R.</h4><span>executivo</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">“Nunca imaginei que conseguiria fazer uma barra fixa. Hoje faço 8! Força e técnica.”</div>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">JP</div>
+              <div class="author-info"><h4>João P.</h4><span>aluno há 8 meses</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Contato WhatsApp (substitui o formulário) -->
+    <section class="contact-whatsapp" id="contato-whatsapp" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading">Vamos conversar sobre seu próximo ciclo</h2>
+        <p class="section-subhead">Chame no WhatsApp e ganhe uma aula experimental + avaliação postural completa.</p>
+        <div class="whatsapp-card">
+          <div class="whatsapp-icon-large">💬</div>
+          <h3 style="color:white; font-size:2rem; margin-bottom:1rem;">Atendimento direto pelo WhatsApp</h3>
+          <p style="color:#cbdbe9; font-size:1.1rem; max-width:500px; margin:0 auto;">Resposta rápida, personalizada e sem burocracia. Tire dúvidas e agende sua aula experimental agora mesmo.</p>
+          
+          <div class="whatsapp-benefits">
+            <div class="benefit-item">
+              <span>⚡</span>
+              <span>Resposta em até 5min</span>
+            </div>
+            <div class="benefit-item">
+              <span>📝</span>
+              <span>Avaliação gratuita</span>
+            </div>
+            <div class="benefit-item">
+              <span>📅</span>
+              <span>Agendamento fácil</span>
+            </div>
+          </div>
+          
+          <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20agendar%20minha%20aula%20experimental%20gratuita%20e%20saber%20mais%20sobre%20os%20planos." class="btn btn-whatsapp" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.077 4.928C17.191 3.041 14.683 2 12.006 2 6.798 2 2.548 6.193 2.54 11.393c-.003 1.747.456 3.457 1.328 4.984L2.25 21.75l5.428-1.567c1.473.853 3.136 1.304 4.84 1.306h.004c5.198 0 9.456-4.195 9.464-9.397.004-2.51-.97-4.873-2.859-6.764zM12.02 20.162h-.003c-1.506-.001-2.98-.407-4.265-1.174l-.306-.184-3.357.971.995-3.404-.186-.313a8.55 8.55 0 0 1-1.316-4.564c.007-4.71 3.836-8.54 8.55-8.54 2.28 0 4.425.89 6.037 2.505 1.61 1.613 2.494 3.76 2.49 6.04-.008 4.71-3.836 8.54-8.54 8.54zm4.688-6.423c-.257-.13-1.518-.748-1.754-.834-.235-.086-.407-.13-.578.13-.172.258-.667.833-.817 1.004-.15.17-.3.192-.557.064-.258-.13-1.09-.402-2.075-1.28-.767-.685-1.285-1.53-1.436-1.79-.15-.26-.016-.4.113-.53.116-.115.258-.3.387-.45.13-.15.172-.258.258-.43.086-.172.043-.322-.022-.45-.064-.13-.578-1.394-.792-1.91-.21-.504-.422-.43-.58-.44-.15-.01-.322-.01-.494-.01-.172 0-.45.064-.686.322-.236.258-.902.882-.902 2.15 0 1.267.922 2.49 1.05 2.662.13.172 1.814 2.77 4.394 3.8.614.245 1.094.392 1.468.502.617.18 1.18.154 1.624.094.495-.068 1.518-.62 1.732-1.22.215-.6.215-1.113.15-1.22-.064-.107-.236-.172-.493-.3z"/>
+            </svg>
+            Quero minha aula experimental
+          </a>
+          <p style="color:#8ba0b5; margin-top:1.5rem; font-size:0.9rem;">✅ Clique no botão e seremos redirecionados ao WhatsApp</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer simplificado -->
+  <footer class="footer">
+    <div class="container">
+      <a href="#main-content" class="logo" style="color:white;">FIT<span style="color:var(--coral);">PERSONAL</span></a>
+      <div style="margin: 20px 0;">
+        <p style="font-size:0.9rem;">&copy; 2025 FitPersonal. CREF 12345-G/SP</p>
+        <p style="margin-top:0.5rem;">Rua das Acácias, 123 - São Paulo/SP</p>
+        <p style="margin-top:1rem;">
+          <a href="https://wa.me/5511999999999" style="color:var(--teal-light);" target="_blank">📱 (11) 99999-9999</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ícone flutuante WhatsApp -->
+  <a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pela%20landing%20page%20e%20quero%20informações." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19.077 4.928C17.191 3.041 14.683 2 12.006 2 6.798 2 2.548 6.193 2.54 11.393c-.003 1.747.456 3.457 1.328 4.984L2.25 21.75l5.428-1.567c1.473.853 3.136 1.304 4.84 1.306h.004c5.198 0 9.456-4.195 9.464-9.397.004-2.51-.97-4.873-2.859-6.764zM12.02 20.162h-.003c-1.506-.001-2.98-.407-4.265-1.174l-.306-.184-3.357.971.995-3.404-.186-.313a8.55 8.55 0 0 1-1.316-4.564c.007-4.71 3.836-8.54 8.55-8.54 2.28 0 4.425.89 6.037 2.505 1.61 1.613 2.494 3.76 2.49 6.04-.008 4.71-3.836 8.54-8.54 8.54zm4.688-6.423c-.257-.13-1.518-.748-1.754-.834-.235-.086-.407-.13-.578.13-.172.258-.667.833-.817 1.004-.15.17-.3.192-.557.064-.258-.13-1.09-.402-2.075-1.28-.767-.685-1.285-1.53-1.436-1.79-.15-.26-.016-.4.113-.53.116-.115.258-.3.387-.45.13-.15.172-.258.258-.43.086-.172.043-.322-.022-.45-.064-.13-.578-1.394-.792-1.91-.21-.504-.422-.43-.58-.44-.15-.01-.322-.01-.494-.01-.172 0-.45.064-.686.322-.236.258-.902.882-.902 2.15 0 1.267.922 2.49 1.05 2.662.13.172 1.814 2.77 4.394 3.8.614.245 1.094.392 1.468.502.617.18 1.18.154 1.624.094.495-.068 1.518-.62 1.732-1.22.215-.6.215-1.113.15-1.22-.064-.107-.236-.172-.493-.3z"/>
+    </svg>
+  </a>
+
+  <!-- Script mínimo para mobile toggle (mantido igual) -->
+  <script>
+    (function() {
+      const toggleBtn = document.querySelector('.mobile-menu-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+          alert('Menu mobile seria aberto aqui. Na versão desktop, use os links do menu ou o botão do WhatsApp.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
